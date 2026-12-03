@@ -20,3 +20,19 @@ Por cada SOP/capacidad: Composio si ofrece integración adecuada; MCP si aporta 
 
 ## Prompt Codex
 Trabaja solo en agntia-legal. Audita código actual y ramas antes de crear archivos, evitando duplicados. Diseña hunks/patchsets P0-P5 y ejecuta cambios seguros en este repo; usa agente solo como referencia de lectura, nunca lo edites. Documenta paquete o servicio consumible, contrato de instalación idempotente, manifiesto de capacidades y pruebas. No habilites acciones externas ni declares GO sin evidencia. Si hay incompatibilidad con el host, registra bloqueo y contrato solicitado.
+
+## Macroturno de código · 2026-12-03
+
+- Base inspeccionada: `42bb02567921b9aad013e1f80ad14cbd3ba025fa`.
+- Paquete declarativo: `@agntia-install/agntia-legal`, en `integration/agente-module`. Expone el manifiesto y calcula huellas de artefactos previamente construidos. El host conserva registro, identidad, permisos, auditoría y ejecución.
+- Fuentes reutilizadas: `src/sdk/client.ts`, `src/bridge/events.ts`, `src/tools/catalog.ts`.
+- Estado: DECLARED. Pendientes las pruebas en consumidor aislado, la certificación y la decisión GO/NO_GO.
+- Pendiente de integración: Importar el cliente desde @agntia/legal/sdk. El host debe suministrar el cliente autenticado y verificar permisos y eventos antes de registrar herramientas.
+
+### Conectores y acciones manuales
+
+- **Fuentes jurídicas**. Proveedor, cuenta, scopes, permisos, secretos y prueba controlada se deben fijar con el operador tras elegir el adaptador. Estado DECLARED. Sin credenciales configuradas.
+
+### Empaquetado y rollback
+
+Construir el paquete declarativo con `npm pack ./integration/agente-module --ignore-scripts`. En el macroturno de verificación, instalar el tarball en un consumidor temporal e importar `@agntia-install/agntia-legal`. Para revertir el ensayo, quitar la dependencia y restaurar el lockfile desde el punto de partida del consumidor. Los artefactos de servicio usan sus mecanismos nativos. La huella SHA-256 identifica bytes y requiere cotejo con procedencia fiable antes de instalar.

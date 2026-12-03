@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "agntia-legal",
+  "domain": "legal",
+  "version": "0.1.0",
+  "kind": "service",
+  "state": "DECLARED",
+  "enabled": false,
+  "artifacts": [
+    {
+      "ecosystem": "npm",
+      "package": "@agntia/legal",
+      "sourceDirectory": "."
+    }
+  ],
+  "sopReferences": [
+    "docs/README.md",
+    "docs/campaigns/35-sdk-typescript-hono-y-tools.md",
+    "docs/campaigns/36-bridge-de-agente-y-eventos.md"
+  ],
+  "capabilitySources": [
+    "src/sdk/client.ts",
+    "src/bridge/events.ts",
+    "src/tools/catalog.ts"
+  ],
+  "capabilities": [
+    {
+      "id": "legal.matter.read",
+      "state": "DECLARED",
+      "enabled": false
+    },
+    {
+      "id": "legal.intake.propose",
+      "state": "DECLARED",
+      "enabled": false
+    },
+    {
+      "id": "legal.conflicts.preview",
+      "state": "DECLARED",
+      "enabled": false
+    },
+    {
+      "id": "legal.citation.verify",
+      "state": "DECLARED",
+      "enabled": false
+    },
+    {
+      "id": "legal.deadline.propose",
+      "state": "DECLARED",
+      "enabled": false
+    },
+    {
+      "id": "legal.redline.preview",
+      "state": "DECLARED",
+      "enabled": false
+    }
+  ],
+  "connectors": [
+    {
+      "category": "Fuentes jurídicas",
+      "state": "DECLARED",
+      "enabled": false
+    }
+  ]
+}

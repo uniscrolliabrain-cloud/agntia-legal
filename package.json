@@ -14,7 +14,8 @@
     "test:watch": "vitest",
     "test:e2e": "vitest run tests/e2e",
     "start": "node dist/src/server.js",
-    "dev": "tsx src/server.ts"
+    "dev": "tsx src/server.ts",
+    "prepack": "npm run build"
   },
   "dependencies": {
     "@hono/node-server": "^1.13.0",
@@ -28,5 +29,18 @@
     "tsx": "^4.19.0",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    "./sdk": {
+      "types": "./dist/src/sdk/client.d.ts",
+      "import": "./dist/src/sdk/client.js"
+    },
+    "./bridge/events": {
+      "types": "./dist/src/bridge/events.d.ts",
+      "import": "./dist/src/bridge/events.js"
+    }
   }
 }
