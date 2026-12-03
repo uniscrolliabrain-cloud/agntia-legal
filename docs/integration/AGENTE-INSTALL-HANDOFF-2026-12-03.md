@@ -36,3 +36,11 @@ Trabaja solo en agntia-legal. Audita código actual y ramas antes de crear archi
 ### Empaquetado y rollback
 
 Construir el paquete declarativo con `npm pack ./integration/agente-module --ignore-scripts`. En el macroturno de verificación, instalar el tarball en un consumidor temporal e importar `@agntia-install/agntia-legal`. Para revertir el ensayo, quitar la dependencia y restaurar el lockfile desde el punto de partida del consumidor. Los artefactos de servicio usan sus mecanismos nativos. La huella SHA-256 identifica bytes y requiere cotejo con procedencia fiable antes de instalar.
+
+## Macroturno de verificación · 2026-12-03
+
+- **GO condicionado.** Typecheck, 221 tests y build pasaron. SDK y eventos importados con éxito desde el tarball instalado en el consumidor.
+- Base de campaña en GitHub: `c0ee8359dee6fa5afd240e307acff1c3f286f9c3`.
+- Evidencia común: Empaquetado npm del módulo declarativo, instalación offline en un consumidor temporal, importación ESM, estados deshabilitados, huellas reproducibles con ficheros sintéticos, rechazo de entradas inválidas y retirada del paquete comprobados.
+- Pendiente: Validar autoridad, aislamiento y evidencia jurídica con el host y los proveedores autorizados.
+- La calificación corresponde al alcance indicado. La integración con el registro y las autorizaciones de agente queda pendiente. Sin cambios de estado en el host, conectores reales ni despliegue.
